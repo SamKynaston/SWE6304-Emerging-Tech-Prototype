@@ -1,4 +1,6 @@
 import {
+  BelongsToManyAddAssociationMixin,
+  BelongsToManyRemoveAssociationMixin,
   BelongsToSetAssociationMixin,
   CreationOptional,
   DataTypes,
@@ -8,6 +10,7 @@ import {
 import { sequelize } from "../utils/start.database";
 import { User } from "@prototype/types";
 import { RoleModel } from "./role.model";
+import type { CourseModel } from "./course.model";
 import { hashPassword } from "../utils/password";
 
 export class UserModel extends Model implements User {
@@ -21,6 +24,8 @@ export class UserModel extends Model implements User {
   declare dob: Date;
   declare role: RoleModel;
   declare setRole: BelongsToSetAssociationMixin<RoleModel, number>;
+  declare addCourse: BelongsToManyAddAssociationMixin<CourseModel, number>;
+  declare removeCourse: BelongsToManyRemoveAssociationMixin<CourseModel, number>;
 }
 
 UserModel.init(
@@ -34,6 +39,7 @@ UserModel.init(
     email: {
       type: DataTypes.STRING,
       allowNull: false,
+      unique: true,
     },
 
     forename: {

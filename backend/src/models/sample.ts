@@ -1,14 +1,17 @@
 import { UserModel } from "./user.model";
 import { RoleModel } from "./role.model";
-import { hashPassword } from "../utils/password";
 import { PermissionModel } from "./permission.model";
+import { AssignmentModel } from "./assignment.model";
+import { RoomModel } from "./room.model";
+import { ModuleModel } from "./module.model";
+import { CourseModel } from "./course.model";
 
 export async function seedSampleData() {
     const sampleUsers = await Promise.all([
-        { id: 0, email: "*", forename: "Internal", surname: "System", password: await hashPassword("2eewe"), dob: Date.now(), must_reset_password: false, can_be_signed_into: false, },
-        { id: 1, email: "sam.kynaston@kynno.co.uk", forename: "Sam", surname: "Kynaston", password: await hashPassword("test"), dob: Date.now(), must_reset_password: false },
-        { id: 2, email: "john.doe@kynno.co.uk", forename: "John", surname: "Doe", password: await hashPassword("test"), dob: Date.now(), must_reset_password: true },
-        { id: 3, email: "jane.doe@kynno.co.uk", forename: "Jane", surname: "Doe", password: await hashPassword("test"), dob: Date.now(), must_reset_password: false },
+        { email: "*", forename: "Internal", surname: "System", password: "2eewe", dob: Date.now(), must_reset_password: false, can_be_signed_into: false, },
+        { email: "sam.kynaston@kynno.co.uk", forename: "Sam", surname: "Kynaston", password: "test", dob: Date.now(), must_reset_password: false },
+        { email: "john.doe@kynno.co.uk", forename: "John", surname: "Doe", password: "test", dob: Date.now(), must_reset_password: true },
+        { email: "jane.doe@kynno.co.uk", forename: "Jane", surname: "Doe", password: "test", dob: Date.now(), must_reset_password: false },
     ].map(async (user) => {
         const [instance] = await UserModel.findOrCreate({
             where: { email: user.email },
@@ -32,9 +35,9 @@ export async function seedSampleData() {
     }));
 
     const sampleRoles = await Promise.all([
-        { id: 0, name: "Root"},
-        { id: 1, name: "User" },
-        { id: 2, name: "Admin" },
+        { name: "Root"},
+        { name: "User" },
+        { name: "Admin" },
     ].map(async (role) => {
         const [instance] = await RoleModel.findOrCreate({
             where: { name: role.name },
@@ -51,4 +54,46 @@ export async function seedSampleData() {
     await sampleUsers[1].setRole(sampleRoles[2]);
     await sampleUsers[2].setRole(sampleRoles[1]);
     await sampleUsers[3].setRole(sampleRoles[1]);
+
+    const [sampleCourse] = await CourseModel.findOrCreate({
+        where: { name: "Computing" },
+        defaults: { name: "Computing" }
+    })
+
+    const [sampleRoom] = await RoomModel.findOrCreate({
+        where: { name: "UB-202" },
+        defaults: {
+            name: "University Building 2.02",
+            notes: ["Nicky's room."],
+            capacity: 24,
+            science_lab: false,
+            computer_lab: true,
+        },
+    });
+
+    const [sampleModule] = await ModuleModel.findOrCreate({
+        where: { name: "Programming Fundamentals" },
+        defaults: { name: "Programming Fundamentals", courseId: sampleCourse.id },
+    });
+
+    await sampleCourse.addModule(sampleModule);
+
+    const startTime = new Date("2026-12-02T09:00:00Z");
+
+    await AssignmentModel.findOrCreate({
+        where: {
+            roomId: sampleRoom.id,
+            moduleId: sampleModule.id,
+            startTime,
+        },
+        defaults: {
+            roomId: sampleRoom.id,
+            moduleId: sampleModule.id,
+            startTime,
+            endTime: new Date("2026-12-02T10:00:00Z"),
+        },
+    });
+
+    await sampleUsers[2].addCourse(sampleCourse);
+    await sampleUsers[3].addCourse(sampleCourse);
 }

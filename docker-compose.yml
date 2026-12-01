@@ -37,6 +37,15 @@ services:
       backend-init:
         condition: service_completed_successfully
 
+  courses-microservice:
+    image: backend:local
+    command: ["npm", "run", "start:courses"]
+    env_file:
+      - .env
+    depends_on:
+      backend-init:
+        condition: service_completed_successfully
+
   chat-microservice:
     image: backend:local
     command: ["npm", "run", "start:chat"]
@@ -81,8 +90,6 @@ services:
   frontend:
     build:
       context: ./frontend
-      args:
-        - VITE_API_URL=http://localhost:3000
     ports:
       - "5173:80"
     depends_on:

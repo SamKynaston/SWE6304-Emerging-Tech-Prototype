@@ -3,6 +3,6 @@ export interface Room {
     name: string;
     notes: [string];
     capacity: number;
-    science_lab: number;
-    computer_lab: number;
+    science_lab: boolean;
+    computer_lab: boolean;
 }

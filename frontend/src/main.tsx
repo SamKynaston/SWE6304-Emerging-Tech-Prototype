@@ -18,10 +18,17 @@ import Error from "./Pages/Error";
 import Footer from "./Components/Footer";
 import AccountPage from "./Pages/Account";
 import AuthenticationPage from "./Pages/Authentication";
+import AccountEditPage from "./Pages/AccountEdit";
+import ChatPage from "./Pages/Chat";
+import PasswordResetPage from "./Pages/PasswordReset";
+import AdminHome from "./Pages/Admin/Home";
+import TimetablePage from "./Pages/Timetable";
+
+// Admin
+import AdminAccountPage from "./Pages/Admin/AdminAccountManagement";
 
 import MobileNavigation from "./Components/MobileNavigation";
 import { checkAuth, AuthProvider, useAuth } from "./Context/Authentication";
-import PasswordResetPage from "./Pages/PasswordReset";
 
 const bookDirectory = import.meta.env.VITE_BOOK_DIRECTORY || "/book";
 
@@ -52,10 +59,21 @@ const App: React.FC = () => {
 
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/account" element={<AccountPage />} />
             <Route path="/login" element={<AuthenticationPage />} />
             <Route path="/password-reset" element={<PasswordResetPage />} />
             <Route path="*" element={<Error code={404} />} />
+
+            <Route path="/account" element={<AccountPage />} />
+            <Route path="/account/edit" element={<AccountEditPage />} />
+            <Route path="/account/timetable" element={<TimetablePage />} />
+            <Route path="/account/courses" element={<Home />} />
+            <Route path="/account/chat" element={<ChatPage />} />
+
+            <Route path="/admin" element={<AdminHome />} />
+            <Route path="/admin/accounts" element={<AdminAccountPage />} />
+            <Route path="/admin/model" element={<Home />} />
+            <Route path="/admin/modules" element={<Home />} />
+            <Route path="/admin/courses" element={<Home />} />
           </Routes>
 
           {isMobileDevice && <MobileNavigation />}
