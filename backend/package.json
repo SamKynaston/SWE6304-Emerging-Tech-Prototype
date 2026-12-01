@@ -12,6 +12,7 @@
     "db:init": "node dist/utils/sync.database.js",
     "start:users": "node dist/services/user/user.index.js",
     "start:courses": "node dist/services/courses/courses.index.js",
+    "start:rooms": "node dist/services/rooms/rooms.index.js",
     "start:health": "node dist/services/health/health.index.js",
     "start:chat": "node dist/services/chat/chat.index.js",
     "start:permissions": "node dist/services/permissions/permissions.index.js",

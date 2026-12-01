@@ -46,6 +46,15 @@ services:
       backend-init:
         condition: service_completed_successfully
 
+  rooms-microservice:
+    image: backend:local
+    command: ["npm", "run", "start:rooms"]
+    env_file:
+      - .env
+    depends_on:
+      backend-init:
+        condition: service_completed_successfully
+
   chat-microservice:
     image: backend:local
     command: ["npm", "run", "start:chat"]

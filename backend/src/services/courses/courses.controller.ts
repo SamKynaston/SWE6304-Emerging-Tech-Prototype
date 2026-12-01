@@ -5,7 +5,7 @@ import { Request, Response } from "express";
 import { Course } from "@prototype/types";
 
 // Model
-import { CourseModel, ModuleModel, AssignmentModel, RoomModel } from "../../models";
+import { CourseModel, ModuleModel, AssignmentModel } from "../../models";
 
 export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
     try {
@@ -18,14 +18,7 @@ export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
                     include: [
                         {
                             model: AssignmentModel,
-                            as: "assignments",
-
-                            include: [
-                                {
-                                    model: RoomModel,
-                                    as: "room"
-                                }
-                            ]
+                            as: "assignments"
                         }
                     ]
                 }
