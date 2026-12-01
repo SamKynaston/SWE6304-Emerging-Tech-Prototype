@@ -19,7 +19,6 @@ export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
         });
         return Res.status(200).json({ body: courses, success: true })
     } catch (exc) {
-        console.log(exc)
         return Res.status(500).json({ body: null, success: false })
     }
 }
