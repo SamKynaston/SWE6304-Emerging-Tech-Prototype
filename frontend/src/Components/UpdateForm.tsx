@@ -63,16 +63,10 @@ export const UpdateForm = ({ id }: UpdateFormType ) => {
                     <input value={dob} onChange={(e) => setDob(e.target.value)} type="date" required={true} aria-label="Date of birth"></input>
                 </span>
 
-                <button type="submit">Save changes</button>
+                <button type="submit">Update</button>
             </form>
 
-            <ConfirmationModal
-                open={confirmationOpen}
-                title="Confirm changes"
-                text="Are you sure that you want to save these changes to your account?"
-                onClose={() => setConfirmationOpen(false)}
-                onConfirm={handleConfirm}
-            />
+            <ConfirmationModal open={confirmationOpen} title="Confirm changes" text="Are you sure that you want to save these changes to your account?" onClose={() => setConfirmationOpen(false)} onConfirm={handleConfirm}/>
         </>
     );
 };
