@@ -75,6 +75,16 @@ ModuleModel.hasMany(AssignmentModel, {
   as: "assignments",
 });
 
+CourseModel.hasMany(ModuleModel, {
+  foreignKey: "courseId",
+  as: "modules",
+});
+
+ModuleModel.belongsTo(CourseModel, {
+  foreignKey: "courseId",
+  as: "course",
+});
+
 UserModel.belongsToMany(CourseModel, {
   through: "UserCourse",
   foreignKey: "userId",

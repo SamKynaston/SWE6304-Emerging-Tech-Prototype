@@ -6,6 +6,7 @@ export interface Course {
 export interface Module {
     id: number;
     name: string;
+    courseId: number;
 }
 
 export interface RoomAssignment {

@@ -73,8 +73,10 @@ export async function seedSampleData() {
 
     const [sampleModule] = await ModuleModel.findOrCreate({
         where: { name: "Computing" },
-        defaults: { name: "Computing" },
+        defaults: { name: "Computing", courseId: sampleCourse.id },
     });
+
+    await sampleCourse.addModule(sampleModule);
 
     const startTime = new Date("2026-12-02T09:00:00Z");
 
