@@ -1,6 +1,10 @@
 import { UserModel } from "./user.model";
 import { RoleModel } from "./role.model";
 import { PermissionModel } from "./permission.model";
+import { AssignmentModel } from "./assignment.model";
+import { RoomModel } from "./room.model";
+import { ModuleModel } from "./module.model";
+import { CourseModel } from "./course.model";
 
 export async function seedSampleData() {
     const sampleUsers = await Promise.all([
@@ -50,4 +54,44 @@ export async function seedSampleData() {
     await sampleUsers[1].setRole(sampleRoles[2]);
     await sampleUsers[2].setRole(sampleRoles[1]);
     await sampleUsers[3].setRole(sampleRoles[1]);
+
+    const [sampleCourse] = await CourseModel.findOrCreate({
+        where: { name: "Computing" },
+        defaults: { name: "Computing" }
+    })
+
+    const [sampleRoom] = await RoomModel.findOrCreate({
+        where: { name: "UB-202" },
+        defaults: {
+            name: "University Building 2.02",
+            notes: ["Nicky's room."],
+            capacity: 24,
+            science_lab: false,
+            computer_lab: true,
+        },
+    });
+
+    const [sampleModule] = await ModuleModel.findOrCreate({
+        where: { name: "Computing" },
+        defaults: { name: "Computing" },
+    });
+
+    const startTime = new Date("2026-12-02T09:00:00Z");
+
+    await AssignmentModel.findOrCreate({
+        where: {
+            roomId: sampleRoom.id,
+            moduleId: sampleModule.id,
+            startTime,
+        },
+        defaults: {
+            roomId: sampleRoom.id,
+            moduleId: sampleModule.id,
+            startTime,
+            endTime: new Date("2026-12-02T10:00:00Z"),
+        },
+    });
+
+    await sampleUsers[2].addCourse(sampleCourse);
+    await sampleUsers[3].addCourse(sampleCourse);
 }
