@@ -72,8 +72,8 @@ export async function seedSampleData() {
     });
 
     const [sampleModule] = await ModuleModel.findOrCreate({
-        where: { name: "Computing" },
-        defaults: { name: "Computing", courseId: sampleCourse.id },
+        where: { name: "Programming Fundamentals" },
+        defaults: { name: "Programming Fundamentals", courseId: sampleCourse.id },
     });
 
     await sampleCourse.addModule(sampleModule);

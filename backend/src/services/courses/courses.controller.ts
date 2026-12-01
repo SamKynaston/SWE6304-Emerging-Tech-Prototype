@@ -5,7 +5,7 @@ import { Request, Response } from "express";
 import { Course } from "@prototype/types";
 
 // Model
-import { CourseModel, ModuleModel } from "../../models";
+import { CourseModel, ModuleModel, AssignmentModel } from "../../models";
 
 export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
     try {
@@ -13,12 +13,20 @@ export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
             include: [
                 {
                     model: ModuleModel,
-                    as: "modules"
+                    as: "modules",
+
+                    include: [
+                        {
+                            model: AssignmentModel,
+                            as: "assignments"
+                        }
+                    ]
                 }
             ]
         });
         return Res.status(200).json({ body: courses, success: true })
     } catch (exc) {
+        console.log(exc)
         return Res.status(500).json({ body: null, success: false })
     }
 }
