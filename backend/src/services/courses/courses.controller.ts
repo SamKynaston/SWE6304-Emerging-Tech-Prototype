@@ -14,13 +14,6 @@ export const GET_ALL_COURSES = async ( Req: Request, Res: Response ) => {
                 {
                     model: ModuleModel,
                     as: "modules",
-
-                    include: [
-                        {
-                            model: AssignmentModel,
-                            as: "assignments"
-                        }
-                    ]
                 }
             ]
         });
