@@ -256,8 +256,8 @@ describe("User Controller", () => {
             expect(nextMock).not.toHaveBeenCalled();
             expect(statusMock).toHaveBeenCalledWith(403);
             expect(jsonMock).toHaveBeenCalledWith({
+                body: "Unauthorised.",
                 success: false,
-                error: "Unauthorised.",
             });
         });
 

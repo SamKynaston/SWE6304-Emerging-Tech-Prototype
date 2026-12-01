@@ -49,9 +49,9 @@ export const OWNERSHIP_CHECK = async (req: Request, res: Response, next: NextFun
         }
         
         // If all paths fail, drop the request.
-        return res.status(403).json({success: false, error: "Unauthorised."})
+        return res.status(403).json({ body: "Unauthorised.", success: false })
     } catch(err) {
-        return res.status(500).json({success: false, error: "An error occured."})
+        return res.status(500).json({ body: "An error occured.", success: false})
     }
 }
 
@@ -60,7 +60,7 @@ export const IS_USER_AUTHENTICATED = async ( req: Request, res: Response, next: 
         const token = req.cookies[process.env.SESSION_TOKEN_NAME || "SESSION_TOKEN"];
 
         if (!token) {
-            return res.status(401).json({ success: false, error: "No cookie detected" });
+            return res.status(401).json({ body: "Not authenticated", success: false });
         };
 
         // Verify the token is legitimate
@@ -74,7 +74,7 @@ export const IS_USER_AUTHENTICATED = async ( req: Request, res: Response, next: 
 
         // Return 401 if there is no user
         if (!user) {
-            return res.status(401).json({ success: false, error: "Authentication failed." });
+            return res.status(401).json({ body: "Authentication failed", success: false });
         }
 
         // Set the request's user accordingly
@@ -82,6 +82,6 @@ export const IS_USER_AUTHENTICATED = async ( req: Request, res: Response, next: 
 
         next();
     } catch (err) {
-        res.status(401).json({ success: false, error: "Authentication failed." });
+        res.status(401).json({ body: "Authentication failed.", success: false });
     }
 }
