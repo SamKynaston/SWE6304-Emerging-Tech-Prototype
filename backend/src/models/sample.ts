@@ -5,6 +5,7 @@ import { AssignmentModel } from "./assignment.model";
 import { RoomModel } from "./room.model";
 import { ModuleModel } from "./module.model";
 import { CourseModel } from "./course.model";
+import { PERMISSIONS, type PERMISSIONS_STRING } from "@prototype/types";
 
 export async function seedSampleData() {
     const sampleUsers = await Promise.all([
@@ -20,24 +21,30 @@ export async function seedSampleData() {
         return instance;
     }));
 
-    const samplePermissions = await Promise.all([
-        { permission_string: "READ_USERS"},
-        { permission_string: "WRITE_USERS"},
-        { permission_string: "DELETE_USERS"},
-        { permission_string: "ADMINISTRATOR"},
-        { permission_string: "ROOT"},
-    ].map(async (permission) => {
-        const [instance] = await PermissionModel.findOrCreate({
-            where: { permission_string: permission.permission_string },
-            defaults: permission,
-        });
-        return instance;
-    }));
+    const samplePermissions = await Promise.all(
+        PERMISSIONS.map(async (permission_string) => {
+            const [instance] = await PermissionModel.findOrCreate({
+                where: { permission_string },
+                defaults: { permission_string },
+            });
+
+            return instance;
+        }),
+    );
+    const permissionsByString = new Map(
+        samplePermissions.map((permission) => [permission.permission_string, permission]),
+    );
+    const getPermission = (permission_string: PERMISSIONS_STRING) => {
+        const permission = permissionsByString.get(permission_string);
+        if (!permission) {
+            throw new Error(`Seeded permission not found: ${permission_string}`);
+        }
+        return permission;
+    };
 
     const sampleRoles = await Promise.all([
         { name: "Root"},
         { name: "User" },
-        { name: "Admin" },
     ].map(async (role) => {
         const [instance] = await RoleModel.findOrCreate({
             where: { name: role.name },
@@ -46,12 +53,11 @@ export async function seedSampleData() {
         return instance;
     }));
 
-    await sampleRoles[0].setPermissions([samplePermissions[4], samplePermissions[3], samplePermissions[2], samplePermissions[1], samplePermissions[0]]);
-    await sampleRoles[1].setPermissions([samplePermissions[0]]);
-    await sampleRoles[2].setPermissions([samplePermissions[3]]);
+    await sampleRoles[0].setPermissions(PERMISSIONS.map(getPermission));
+    await sampleRoles[1].setPermissions([getPermission("READ_USERS")]);
 
     await sampleUsers[0].setRole(sampleRoles[0]);
-    await sampleUsers[1].setRole(sampleRoles[2]);
+    await sampleUsers[1].setRole(sampleRoles[0]);
     await sampleUsers[2].setRole(sampleRoles[1]);
     await sampleUsers[3].setRole(sampleRoles[1]);
 

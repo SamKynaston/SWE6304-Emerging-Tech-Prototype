@@ -102,7 +102,7 @@ export const AuthProvider = ({ children }: any) => {
       setRole(role)
       setUser(user);
       setAuthenticated(data.success);
-      setIsAdmin(role.permissions?.some((p: RolePermission) => p.permission_string === "ADMINISTRATOR"))
+      setIsAdmin(role.permissions?.some((p: RolePermission) => p.permission_string === "ROOT"))
       setForceReset(false);
       setLoading(false);
     }
@@ -150,7 +150,7 @@ export const AuthProvider = ({ children }: any) => {
       setRole(role);
       setUser(data.body);
       setAuthenticated(data.success);
-      setIsAdmin(role.permissions?.some((p: RolePermission) => p.permission_string === "ADMINISTRATOR"))
+      setIsAdmin(role.permissions?.some((p: RolePermission) => p.permission_string === "ROOT"))
       setForceReset(false);
     })
     .catch((err) => {

@@ -13,16 +13,18 @@ import { registerNewUser, authenticateExistingUser, updateUser, issueUserToken }
 
 export const GET_ALL_USERS = async ( Req: Request, Res: Response ) => {
     try {
-        const users: User[] = await UserModel.findAll({
+        const limit = Req.body.pageLimit
+        const page = Req.body.page
+        const pageOffset = Req.body.pageOffset
+
+        const { count, rows } = await UserModel.findAndCountAll({
             attributes: { exclude: ["password"] }, // ALWAYS exclude the hashed password
-            include: [
-                {
-                    model: RoleModel,
-                    as: "role",
-                }
-            ]
-        });
-        return Res.status(200).json({ body: users, success: true })
+            limit: limit,
+            offset: pageOffset,
+            order: [["id", "ASC"]],
+        })
+
+        return Res.status(200).json({ body: rows, pagination: { page, limit, total: count, totalPages: Math.ceil(count / limit) }, success: true })
     } catch {
         return Res.status(500).json({ body: null, success: false })
     }
