@@ -1,6 +1,19 @@
 import { User } from "@prototype/types";
 import { apiFetch, handleResponse } from "../Utilities/Fetch.utilities";
 
+export type PaginationMetadata = {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+};
+
+export type PaginatedResponse<T> = {
+    success: boolean;
+    body: T[];
+    pagination: PaginationMetadata;
+};
+
 // Calls the API to update a user's email or username
 export async function updateUser(email: string, forename: string, surname: string, id: number, dob?: string): Promise<boolean> {
     const data = await handleResponse<{ success: boolean, body: User }>(
@@ -29,10 +42,10 @@ export async function logout(): Promise<boolean> {
     return data.success
 }
 
-// Calls the API to get all users
-export async function getAllUsers(): Promise<{ success: boolean, body: User[] }> {
-    const res = await apiFetch(`v1/users`);
-    return await handleResponse<{ success: boolean, body: User[] }>(res)
+// Calls the API to get one page of users
+export async function getAllUsers(page = 1, limit = 10): Promise<PaginatedResponse<User>> {
+    const res = await apiFetch(`v1/users?page=${page}&limit=${limit}`);
+    return await handleResponse<PaginatedResponse<User>>(res);
 }
 
 // Calls the API to authenticate a user

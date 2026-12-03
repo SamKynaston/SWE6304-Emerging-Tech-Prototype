@@ -6,6 +6,12 @@ export type Column<T> = {
     className?: string;
 }
 
+export type TablePagination = {
+    page: number;
+    total: number;
+    totalPages: number;
+};
+
 function renderCell(value: ReactNode | Date): ReactNode {
     if (value instanceof Date) return value.toLocaleString();
     if (typeof value === "boolean") return String(value);
@@ -19,12 +25,25 @@ type DataTableProps<T> = {
   renderEditRow?: (item: T, index: number) => ReactNode;
   renderCreateRow?: () => ReactNode;
   onAdd?: () => void;
+  pagination: TablePagination;
+  onPageChange: (page: number) => void;
+  isLoading?: boolean;
 };
 
 // Essentially the component table for all CRUD tables, such as users and inventory
 // Data is the data that the table uses, while columns specify what data should be shown in the table
 // All other props are functions or booleans provided by all children components
-export function DataTable<T>({data, columns, isEditing, renderEditRow, renderCreateRow, onAdd}: DataTableProps<T>) {
+export function DataTable<T>({
+    data,
+    columns,
+    isEditing,
+    renderEditRow,
+    renderCreateRow,
+    onAdd,
+    pagination,
+    onPageChange,
+    isLoading = false,
+}: DataTableProps<T>) {
   return (
     <>
         <div className="bg-stone-900 text-stone-300 rounded-xl border border-gray-200 overflow-x-auto shadow-sm">
@@ -71,11 +90,13 @@ export function DataTable<T>({data, columns, isEditing, renderEditRow, renderCre
                 {onAdd && (
                     <tfoot>
                         <tr>
-                        <td colSpan={columns.length} className="px-4 py-3">
-                            <div className="flex justify-end">
-                            <button onClick={onAdd} className="w-8 h-8 rounded-lg bg-green-900 text-white flex items-center justify-center text-lg shadow">
-                                +
-                            </button>
+                        <td colSpan={columns.length} className="flex p-2">
+                            <div className="flex justify-start w-full">
+                                <button onClick={onAdd} className="w-8 h-8 rounded-lg bg-green-900 text-white flex items-center justify-center text-lg shadow"> + </button>
+                            </div>
+
+                            <div className="flex justify-end w-full">
+                                <button onClick={onAdd} className="w-8 h-8 rounded-lg bg-green-900 text-white flex items-center justify-center text-lg shadow"> + </button>
                             </div>
                         </td>
                         </tr>
