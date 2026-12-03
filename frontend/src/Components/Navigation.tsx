@@ -54,7 +54,7 @@ function Navigation({ }: NavigationProps) {
       <div className="Navigation-End">
         {
           // If an administrator, then add the dashboard to their navigiation
-          hasPermission("ADMINISTRATOR") ? (
+          hasPermission("ROOT") ? (
             <Link to="/admin" className="Navigation-Button">
               <i className="fa-solid fa-wrench"></i>
             </Link>

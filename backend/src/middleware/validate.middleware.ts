@@ -41,7 +41,7 @@ export const OWNERSHIP_CHECK = async (req: Request, res: Response, next: NextFun
         }
 
         // Check if the user has the ADMINISTRATOR permission
-        const isAdmin = user.role.permissions?.some((p: RolePermission) => p.permission_string === "ADMINISTRATOR");
+        const isAdmin = user.role.permissions?.some((p: RolePermission) => p.permission_string === "ROOT");
 
         // If they do, continue the request
         if (isAdmin) {

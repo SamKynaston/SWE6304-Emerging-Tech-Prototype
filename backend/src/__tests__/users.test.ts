@@ -236,7 +236,7 @@ describe("User Controller", () => {
             req.params = { id: String(mockUsers[1].id) };
             req.user = {
                 ...mockUsers[0],
-                role: { permissions: [{ permission_string: "ADMINISTRATOR" }] },
+                role: { permissions: [{ permission_string: "ROOT" }] },
             } as unknown as NonNullable<Request["user"]>;
 
             await OWNERSHIP_CHECK(req as Request, res as Response, nextMock as NextFunction);
