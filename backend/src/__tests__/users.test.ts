@@ -16,7 +16,7 @@ jest.mock("../models/user.model", () => ({
     __esModule: true,
 
     UserModel: {
-        findAll: jest.fn(),
+        findAndCountAll: jest.fn(),
         findOne: jest.fn(),
         create: jest.fn()
     },
@@ -74,12 +74,26 @@ describe("User Controller", () => {
     });
 
     describe("GET_ALL_USERS", () => {
-        it("Should return all users", async () => {
-            (UserModel.findAll as jest.Mock).mockResolvedValue(mockUsers);
+        it("returns the requested page of users", async () => {
+            mockRequest.body = { page: 2, pageLimit: 10, pageOffset: 10 };
+            (UserModel.findAndCountAll as jest.Mock).mockResolvedValue({
+                count: 21,
+                rows: mockUsers,
+            });
 
             await GET_ALL_USERS(mockRequest as Request, mockResponse as Response);
+
+            expect(UserModel.findAndCountAll).toHaveBeenCalledWith({
+                limit: 10,
+                offset: 10,
+                order: [["id", "ASC"]],
+            });
             expect(statusMock).toHaveBeenCalledWith(200);
-            expect(jsonMock).toHaveBeenCalledWith({ body: mockUsers, success: true });
+            expect(jsonMock).toHaveBeenCalledWith({
+                body: mockUsers,
+                pagination: { page: 2, limit: 10, total: 21, totalPages: 3 },
+                success: true,
+            });
         });
     });
 

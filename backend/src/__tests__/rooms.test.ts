@@ -6,7 +6,7 @@ jest.mock("../models", () => ({
     __esModule: true,
 
     RoomModel: {
-        findAll: jest.fn(),
+        findAndCountAll: jest.fn(),
         findOne: jest.fn(),
         create: jest.fn()
     }
@@ -50,12 +50,26 @@ describe("Courses Controller", () => {
     });
 
     describe("GET_ALL_COURSES", () => {
-        it("Should return all roles", async () => {
-            (RoomModel.findAll as jest.Mock).mockResolvedValue(mockRooms);
+        it("returns the requested page of courses", async () => {
+            mockRequest.body = { page: 2, pageLimit: 10, pageOffset: 10 };
+            (RoomModel.findAndCountAll as jest.Mock).mockResolvedValue({
+                count: 21,
+                rows: mockRooms,
+            });
 
             await GET_ALL_ROOMS(mockRequest as Request, mockResponse as Response);
+
+            expect(RoomModel.findAndCountAll).toHaveBeenCalledWith({
+                limit: 10,
+                offset: 10,
+                order: [["id", "ASC"]],
+            });
             expect(statusMock).toHaveBeenCalledWith(200);
-            expect(jsonMock).toHaveBeenCalledWith({ body: mockRooms, success: true });
+            expect(jsonMock).toHaveBeenCalledWith({
+                body: mockRooms,
+                pagination: { page: 2, limit: 10, total: 21, totalPages: 3 },
+                success: true,
+            });
         });
     });
 })
