@@ -18,6 +18,7 @@ export const GET_ALL_USERS = async ( Req: Request, Res: Response ) => {
         const pageOffset = Req.body.pageOffset
 
         const { count, rows } = await UserModel.findAndCountAll({
+            attributes: { exclude: ["password"] }, // ALWAYS exclude the hashed password
             limit: limit,
             offset: pageOffset,
             order: [["id", "ASC"]],

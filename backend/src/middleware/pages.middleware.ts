@@ -21,12 +21,14 @@ export const PARSE_PAGINATION = async ( req: Request, res: Response, next: NextF
             return res.status(400).json({ success: false, message: "Invalid page or limit." });
         }
 
+        req.body = req.body ?? {};
         req.body.page = page
         req.body.pageOffset = (page - 1) * limit;
         req.body.pageLimit = limit
-        
+
         next();
     } catch (err) {
+        console.log(err)
         res.status(401).json({ body: "", success: false });
     }
 }
