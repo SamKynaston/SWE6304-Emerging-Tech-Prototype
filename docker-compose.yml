@@ -46,6 +46,15 @@ services:
       backend-init:
         condition: service_completed_successfully
 
+  timetable-microservice:
+    image: backend:local
+    command: ["npm", "run", "start:timetable"]
+    env_file:
+      - .env
+    depends_on:
+      backend-init:
+        condition: service_completed_successfully
+
   rooms-microservice:
     image: backend:local
     command: ["npm", "run", "start:rooms"]
@@ -94,6 +103,8 @@ services:
       - user-microservice
       - chat-microservice
       - health-microservice
+      - timetable-microservice
+      - courses-microservice
 
   # Frontend Systems
   frontend:

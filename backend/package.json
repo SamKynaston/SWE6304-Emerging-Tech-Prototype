@@ -16,6 +16,7 @@
     "start:health": "node dist/services/health/health.index.js",
     "start:chat": "node dist/services/chat/chat.index.js",
     "start:permissions": "node dist/services/permissions/permissions.index.js",
+    "start:timetable": "node dist/services/timetable/timetable.index.js",
     "test": "jest"
   },
   "dependencies": {
